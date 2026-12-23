@@ -1,6 +1,8 @@
-<p align="center"><img src="logo.png" alt="Realm of Cards logo" width="320"></p>
-
 # 👑 Realm of Cards
+
+▶️ **Play now:** https://mcky-hub.github.io/realm-of-cards/
+
+🤝 Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > Fire, water, earth and storm await your command. Lead your champions against the Dark Oracle!
 
