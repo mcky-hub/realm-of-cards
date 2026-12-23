@@ -536,8 +536,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <div class="hand on" id="hand"></div>
 </section>
 
-<!-- End screen: result heading, final HP line, Play Again. -->
-<section class="screen" id="end"><h1 id="endT"></h1><p class="msg" id="endS"></p><button type="button" class="btn" id="again">Play Again</button></section>
+<!-- End screen: result heading, final HP line, Play Again / Title Screen (v1.49I amendment). -->
+<section class="screen" id="end"><h1 id="endT"></h1><p class="msg" id="endS"></p><button type="button" class="btn" id="again">Play Again</button><button type="button" class="btn" id="endTitle" style="margin-top:12px;font-size:1rem;padding:12px 28px">🏠 Title Screen</button></section>
 
 <!-- v1.45 New Game dialog: difficulty cards (Hard card 5 taps = Extreme) -->
 <div id="newGame" role="dialog" aria-modal="true" aria-labelledby="ngTitle"><div class="lb-box ng-box"><button type="button" class="ng-close" id="ngClose" aria-label="Close">×</button><h2 id="ngTitle">NEW GAME</h2><div class="lb-sub">Choose your difficulty</div><div class="diff" id="diff"><button type="button" data-d="easy"><span class="dn">🌱 EASY</span><span class="dd">A gentler Oracle</span></button><button type="button" data-d="normal" class="sel"><span class="dn">⚔️ NORMAL</span><span class="dd">Standard damage</span></button><button type="button" data-d="hard"><span class="dn">🔥 HARD</span><span class="dd">The Oracle counter-picks</span></button></div><p class="dnote" id="dnote">Standard damage for everyone.</p><button type="button" class="btn" id="ngStart">✨ Start Game ✨</button></div></div>
@@ -868,6 +868,7 @@ $("#ngClose").onclick=()=>{$("#newGame").classList.remove("on");$("#fx").classLi
 /* v1.49D: backdrop click no longer closes dialogs, X button only (desktop+mobile) */
 $("#ngStart").onclick=()=>{$("#newGame").classList.remove("on");$("#fx").classList.remove("top");try{A()}catch(e){}SFX.boom();burst(innerWidth/2,innerHeight/2,80,12);startSel()}; /* v1.45: dialog Start begins draft */
 $("#again").onclick=()=>{SFX.boom();startSel()};
+$("#endTitle").onclick=()=>{SFX.flip();goTitle()}; /* v1.49I amendment: end screen can return to title for Shop/Statistics */
 function startSel(){recDone=false;goldAwarded=false;damageTaken=false; /* v1.48 */helperUsedRound=0;helperClosedRound=0;helpersUsedMatch=0; /* v1.46: X-closed helper strip must not carry into next match */critNext=false;avoidNext=false;shieldNext=false;neutralNext=false;luckyNext=false; /* v1.47A */ /* v1.43C: one Gold award per game */ /* v1.13: new game may record one result */
  pool=Array.from({length:20},(_,i)=>(mkStats(i)));
  if(egg){egg=false;{const hi=rnd(0,19);pool[hi]=mkHero(hi)}}
